@@ -1,7 +1,7 @@
 package com.community.controller;
 
 import com.community.entity.User;
-import com.community.mapper.UserMapper;
+import com.community.service.UserService;
 import org.springframework.web.bind.annotation.*;
 import javax.annotation.Resource;
 import java.util.List;
@@ -9,29 +9,32 @@ import java.util.List;
 @RestController
 @RequestMapping("/user")
 public class UserController {
+
     @Resource
-    private UserMapper userMapper;
+    private UserService userService;
 
+    // 查询列表
     @GetMapping("/list")
-    public List<User> list(){
-        return userMapper.selectList(null);
+    public List<User> list() {
+        return userService.list();
     }
 
-    @PostMapping("/add")
-    public String add(@RequestBody User user){
-        userMapper.insert(user);
-        return "添加成功";
+    // 新增用户 POST /user
+    @PostMapping
+    public void add(@RequestBody User user) {
+        userService.save(user);
     }
 
-    @PutMapping("/update")
-    public String update(@RequestBody User user){
-        userMapper.updateById(user);
-        return "修改成功";
+    // 修改用户 PUT /user/{id}
+    @PutMapping("/{id}")
+    public void update(@PathVariable Integer id, @RequestBody User user) {
+        user.setId(id);
+        userService.updateById(user);
     }
 
+    // 删除用户 DELETE /user/{id}
     @DeleteMapping("/{id}")
-    public String delete(@PathVariable Integer id){
-        userMapper.deleteById(id);
-        return "删除成功";
+    public void delete(@PathVariable Integer id) {
+        userService.removeById(id);
     }
 }
