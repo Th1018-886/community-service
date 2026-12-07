@@ -2,39 +2,41 @@ package com.community.controller;
 
 import com.community.entity.User;
 import com.community.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import javax.annotation.Resource;
+
 import java.util.List;
 
 @RestController
 @RequestMapping("/user")
+@CrossOrigin
 public class UserController {
 
-    @Resource
+    @Autowired
     private UserService userService;
 
-    // 查询列表
+    // 查询全部
     @GetMapping("/list")
     public List<User> list() {
         return userService.list();
     }
 
-    // 新增用户 POST /user
-    @PostMapping
-    public void add(@RequestBody User user) {
-        userService.save(user);
+    // 新增
+    @PostMapping("/add")
+    public boolean add(@RequestBody User user) {
+        user.setId(null);
+        return userService.save(user);
     }
 
-    // 修改用户 PUT /user/{id}
-    @PutMapping("/{id}")
-    public void update(@PathVariable Integer id, @RequestBody User user) {
-        user.setId(id);
-        userService.updateById(user);
+    // 修改
+    @PutMapping("/update")
+    public boolean update(@RequestBody User user) {
+        return userService.updateById(user);
     }
 
-    // 删除用户 DELETE /user/{id}
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable Integer id) {
-        userService.removeById(id);
+    // 删除
+    @DeleteMapping("/delete/{id}")
+    public boolean delete(@PathVariable Integer id) {
+        return userService.removeById(id);
     }
 }
